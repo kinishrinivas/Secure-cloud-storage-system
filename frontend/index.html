@@ -31,6 +31,33 @@
             -moz-osx-font-smoothing: grayscale;
         }
 
+        /* COPILOT: ADD - Dark Dashboard Background with Ambient Glow */
+        body.dashboard-active {
+            background: linear-gradient(135deg, #0f172a 0%, #1e293b 50%, #0f172a 100%);
+            position: relative;
+            overflow-x: hidden;
+        }
+
+        body.dashboard-active::before {
+            content: '';
+            position: fixed;
+            top: -50%;
+            left: -50%;
+            width: 200%;
+            height: 200%;
+            background: radial-gradient(circle at 20% 50%, rgba(99, 102, 241, 0.15) 0%, transparent 50%),
+                        radial-gradient(circle at 80% 80%, rgba(168, 85, 247, 0.15) 0%, transparent 50%);
+            animation: ambientGlow 20s ease-in-out infinite;
+            pointer-events: none;
+            z-index: 0;
+        }
+
+        @keyframes ambientGlow {
+            0%, 100% { transform: translate(0, 0) rotate(0deg); }
+            33% { transform: translate(5%, 5%) rotate(120deg); }
+            66% { transform: translate(-5%, 5%) rotate(240deg); }
+        }
+
         /* Glassmorphism effect */
         .glass {
             background: rgba(255, 255, 255, 0.95);
@@ -224,6 +251,24 @@
             box-shadow: 0 4px 12px rgba(102, 126, 234, 0.25);
         }
 
+        /* COPILOT: ADD - Danger button with visible white text */
+        .btn-danger {
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            color: white !important;
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
+        .btn-danger:hover:not(:disabled) {
+            transform: translateY(-3px);
+            box-shadow: 0 8px 24px rgba(239, 68, 68, 0.4);
+            background: linear-gradient(135deg, #dc2626, #b91c1c);
+        }
+
+        .btn-danger:active:not(:disabled) {
+            transform: translateY(-1px);
+            box-shadow: 0 4px 12px rgba(239, 68, 68, 0.3);
+        }
+
         .spinner {
             display: none;
             width: 18px;
@@ -329,13 +374,14 @@
 
         .btn-secondary {
             background: #6b7280;
-            color: white;
+            color: white !important;
+            box-shadow: 0 2px 8px rgba(107, 114, 128, 0.2);
         }
 
         .btn-secondary:hover {
             background: #4b5563;
             transform: translateY(-2px);
-            box-shadow: 0 10px 25px rgba(107, 114, 128, 0.3);
+            box-shadow: 0 4px 12px rgba(107, 114, 128, 0.3);
         }
 
         .file-checkbox {
@@ -345,14 +391,16 @@
             accent-color: #667eea;
         }
 
-        /* Search and Filter Bar */
+        /* COPILOT: ADD - Dark Theme Search and Filter Bar */
+        /* COPILOT: UPDATED - Enhanced visibility for search bar */
         .search-filter-bar {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(20px);
             border-radius: 10px;
             padding: 20px;
             margin-bottom: 20px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.3);
+            border: 1px solid rgba(99, 102, 241, 0.2);
         }
 
         .filter-row {
@@ -373,38 +421,46 @@
         .filter-label {
             font-size: 13px;
             font-weight: 500;
-            color: #4a5568;
+            color: #475569;
         }
 
         .filter-input {
             padding: 10px 14px;
-            border: 2px solid #e2e8f0;
+            border: 2px solid rgba(99, 102, 241, 0.2);
             border-radius: 8px;
             font-size: 14px;
             transition: all 0.3s ease;
-            background: white;
+            background: rgba(255, 255, 255, 0.95);
+            color: #1e293b;
+        }
+
+        .filter-input::placeholder {
+            color: #94a3b8;
         }
 
         .filter-input:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2), 0 0 20px rgba(99, 102, 241, 0.1);
+            background: #ffffff;
         }
 
         .filter-select {
             padding: 10px 14px;
-            border: 2px solid #e2e8f0;
+            border: 2px solid rgba(99, 102, 241, 0.2);
             border-radius: 8px;
             font-size: 14px;
             transition: all 0.3s ease;
-            background: white;
+            background: rgba(255, 255, 255, 0.95);
+            color: #1e293b;
             cursor: pointer;
         }
 
         .filter-select:focus {
             outline: none;
-            border-color: #667eea;
-            box-shadow: 0 0 0 3px rgba(102, 126, 234, 0.1);
+            border-color: #6366f1;
+            box-shadow: 0 0 0 3px rgba(99, 102, 241, 0.2);
+            background: #ffffff;
         }
 
         .date-range-group {
@@ -464,18 +520,20 @@
         }
 
         /* Folder and File Layout */
+        /* COPILOT: ADD - Dark Theme Breadcrumb */
         .breadcrumb {
             display: flex;
             align-items: center;
             gap: 8px;
             margin-bottom: 20px;
             padding: 12px 16px;
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(30, 41, 59, 0.6);
             backdrop-filter: blur(20px);
             border-radius: 8px;
             font-size: 14px;
-            color: #4a5568;
+            color: #94a3b8;
             flex-wrap: wrap;
+            border: 1px solid rgba(99, 102, 241, 0.1);
         }
 
         .breadcrumb-item {
@@ -484,15 +542,15 @@
         }
 
         .breadcrumb-item:hover {
-            color: #667eea;
+            color: #c4b5fd;
         }
 
         .breadcrumb-separator {
-            color: #cbd5e0;
+            color: #64748b;
         }
 
         .breadcrumb-current {
-            color: #667eea;
+            color: #818cf8;
             font-weight: 600;
         }
 
@@ -502,9 +560,10 @@
             margin-bottom: 20px;
         }
 
+        /* COPILOT: ADD - Modern Button with Gradient and Glow */
         .btn-new-folder {
             padding: 10px 20px;
-            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            background: linear-gradient(135deg, #6366f1 0%, #a855f7 100%);
             color: white;
             border: none;
             border-radius: 8px;
@@ -512,16 +571,35 @@
             font-weight: 500;
             cursor: pointer;
             transition: all 0.3s ease;
+            box-shadow: 0 4px 12px rgba(99, 102, 241, 0.3);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-new-folder::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.2), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .btn-new-folder:hover::before {
+            left: 100%;
         }
 
         .btn-new-folder:hover {
             transform: translateY(-2px);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 8px 24px rgba(99, 102, 241, 0.5), 0 0 40px rgba(168, 85, 247, 0.3);
         }
 
+        /* COPILOT: ADD - Dark Theme Folder Items */
         .folder-item {
-            background: linear-gradient(135deg, #f6f8fb 0%, #e9ecf5 100%);
-            border: 2px solid #e2e8f0;
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.6) 0%, rgba(51, 65, 85, 0.6) 100%);
+            border: 2px solid rgba(99, 102, 241, 0.15);
             border-radius: 10px;
             padding: 16px;
             margin-bottom: 12px;
@@ -534,8 +612,9 @@
 
         .folder-item:hover {
             transform: translateX(4px);
-            border-color: #667eea;
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.15);
+            border-color: rgba(99, 102, 241, 0.5);
+            box-shadow: 0 8px 20px rgba(0, 0, 0, 0.3), 0 0 30px rgba(99, 102, 241, 0.2);
+            background: linear-gradient(135deg, rgba(30, 41, 59, 0.8) 0%, rgba(51, 65, 85, 0.8) 100%);
         }
 
         .folder-info {
@@ -547,6 +626,7 @@
 
         .folder-icon {
             font-size: 32px;
+            filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.3));
         }
 
         .folder-details {
@@ -557,13 +637,13 @@
 
         .folder-name {
             font-weight: 600;
-            color: #2d3748;
+            color: #f1f5f9;
             font-size: 15px;
         }
 
         .folder-meta {
             font-size: 13px;
-            color: #718096;
+            color: #94a3b8;
         }
 
         .folder-actions-btn {
@@ -982,18 +1062,20 @@
             margin-bottom: 24px;
         }
 
+        /* COPILOT: UPDATED - Enhanced visibility for monitor cards */
         .monitor-card {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(20px);
             border-radius: 12px;
             padding: 24px;
-            box-shadow: 0 2px 10px rgba(0, 0, 0, 0.05);
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.15);
             transition: all 0.3s ease;
+            border: 1px solid rgba(99, 102, 241, 0.1);
         }
 
         .monitor-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.1);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.2);
         }
 
         .monitor-card-header {
@@ -1035,7 +1117,7 @@
 
         .monitor-label {
             font-size: 13px;
-            color: #718096;
+            color: #64748b;
             font-weight: 500;
             margin-bottom: 4px;
         }
@@ -1043,7 +1125,7 @@
         .monitor-value {
             font-size: 32px;
             font-weight: 700;
-            color: #2d3748;
+            color: #1e293b;
         }
 
         .monitor-trend {
@@ -1062,33 +1144,35 @@
             color: #f56565;
         }
 
+        /* COPILOT: UPDATED - Enhanced visibility for alert boxes */
         .alert-box {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(20px);
             border-radius: 12px;
             padding: 20px;
             margin-bottom: 24px;
             border-left: 4px solid;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
         }
 
         .alert-box.info {
             border-color: #667eea;
-            background: linear-gradient(135deg, rgba(102, 126, 234, 0.05) 0%, rgba(118, 75, 162, 0.05) 100%);
+            background: linear-gradient(135deg, rgba(102, 126, 234, 0.15) 0%, rgba(118, 75, 162, 0.15) 100%), rgba(255, 255, 255, 0.95);
         }
 
         .alert-box.success {
             border-color: #48bb78;
-            background: rgba(72, 187, 120, 0.05);
+            background: linear-gradient(135deg, rgba(72, 187, 120, 0.15) 0%, rgba(56, 161, 105, 0.15) 100%), rgba(255, 255, 255, 0.95);
         }
 
         .alert-box.warning {
             border-color: #f6ad55;
-            background: rgba(246, 173, 85, 0.05);
+            background: linear-gradient(135deg, rgba(246, 173, 85, 0.15) 0%, rgba(237, 137, 54, 0.15) 100%), rgba(255, 255, 255, 0.95);
         }
 
         .alert-box.danger {
             border-color: #f56565;
-            background: rgba(245, 101, 101, 0.05);
+            background: linear-gradient(135deg, rgba(245, 101, 101, 0.15) 0%, rgba(229, 62, 62, 0.15) 100%), rgba(255, 255, 255, 0.95);
         }
 
         .alert-header {
@@ -1105,21 +1189,23 @@
         .alert-title {
             font-size: 16px;
             font-weight: 700;
-            color: #2d3748;
+            color: #1e293b;
         }
 
         .alert-message {
             font-size: 14px;
-            color: #4a5568;
+            color: #334155;
             line-height: 1.6;
         }
 
+        /* COPILOT: UPDATED - Enhanced visibility for activity timeline */
         .activity-timeline {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(255, 255, 255, 0.98);
             backdrop-filter: blur(20px);
             border-radius: 12px;
             padding: 24px;
             margin-bottom: 24px;
+            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
         }
 
         .timeline-header {
@@ -1134,7 +1220,7 @@
         .timeline-title {
             font-size: 18px;
             font-weight: 700;
-            color: #2d3748;
+            color: #1e293b;
         }
 
         .timeline-filter {
@@ -1580,20 +1666,24 @@
         /* Dashboard Styles */
         .dashboard {
             display: none;
-            background: #f9fafb;
+            background: transparent; /* COPILOT: ADD - Transparent to show dark gradient */
             min-height: 100vh;
+            position: relative; /* COPILOT: ADD */
+            z-index: 1; /* COPILOT: ADD */
         }
 
         .dashboard.active {
             display: flex;
         }
 
+        /* COPILOT: ADD - Modern Dark Sidebar with Glassmorphism */
         .sidebar {
             width: 260px;
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(30, 41, 59, 0.8); /* COPILOT: ADD - Dark glass background */
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
-            box-shadow: 4px 0 24px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.2) inset;
+            box-shadow: 4px 0 32px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(99, 102, 241, 0.1) inset; /* COPILOT: ADD - Purple accent */
+            border-right: 1px solid rgba(99, 102, 241, 0.1); /* COPILOT: ADD */
             display: flex;
             flex-direction: column;
             position: fixed;
@@ -1617,16 +1707,21 @@
 
         .sidebar-header {
             padding: 25px 20px;
-            border-bottom: 1px solid #e5e7eb;
+            border-bottom: 1px solid rgba(99, 102, 241, 0.15); /* COPILOT: ADD - Purple accent border */
         }
 
+        /* COPILOT: ADD - Glowing Logo Text */
         .sidebar-logo {
             font-size: 24px;
             font-weight: 700;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, #818cf8, #c084fc);
             -webkit-background-clip: text;
             -webkit-text-fill-color: transparent;
             background-clip: text;
+            display: flex;
+            align-items: center;
+            gap: 8px;
+            filter: drop-shadow(0 0 20px rgba(129, 140, 248, 0.3)); /* COPILOT: ADD - Glow effect */
         }
 
         .sidebar-menu {
@@ -1645,23 +1740,42 @@
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             font-weight: 500;
-            color: #6b7280;
+            color: #94a3b8; /* COPILOT: ADD - Light slate color */
             border: none;
             background: transparent;
             width: calc(100% - 20px);
             text-align: left;
+            position: relative; /* COPILOT: ADD */
+            overflow: hidden; /* COPILOT: ADD */
+        }
+
+        /* COPILOT: ADD - Hover glow effect for menu items */
+        .menu-item::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 100%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.1), transparent);
+            transition: left 0.5s ease;
+        }
+
+        .menu-item:hover::before {
+            left: 100%;
         }
 
         .menu-item:hover {
-            background: rgba(102, 126, 234, 0.08);
-            color: #667eea;
+            background: rgba(99, 102, 241, 0.15); /* COPILOT: ADD - Purple tint on hover */
+            color: #c4b5fd; /* COPILOT: ADD - Lighter purple */
             transform: translateX(4px);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.2); /* COPILOT: ADD - Glow on hover */
         }
 
         .menu-item.active {
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, #6366f1, #a855f7); /* COPILOT: ADD - Modern purple gradient */
             color: white;
-            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.3);
+            box-shadow: 0 4px 20px rgba(99, 102, 241, 0.5), 0 0 30px rgba(168, 85, 247, 0.3); /* COPILOT: ADD - Enhanced glow */
             transform: translateX(4px);
         }
 
@@ -1675,6 +1789,20 @@
             transition: transform 0.3s cubic-bezier(0.4, 0, 0.2, 1);
         }
 
+        /* COPILOT: ADD - SVG icon color transitions */
+        .menu-item svg {
+            transition: all 0.3s ease;
+            filter: drop-shadow(0 0 0 transparent);
+        }
+
+        .menu-item:hover svg {
+            filter: drop-shadow(0 0 8px rgba(196, 181, 253, 0.5));
+        }
+
+        .menu-item.active svg {
+            filter: drop-shadow(0 0 10px rgba(255, 255, 255, 0.5));
+        }
+
         .menu-item:hover .menu-icon {
             transform: scale(1.1);
         }
@@ -1685,7 +1813,7 @@
 
         .sidebar-footer {
             padding: 20px;
-            border-top: 1px solid #e5e7eb;
+            border-top: 1px solid rgba(99, 102, 241, 0.15); /* COPILOT: ADD - Purple accent border */
         }
 
         .dashboard-main {
@@ -1697,11 +1825,12 @@
         }
 
         .dashboard-header {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(30, 41, 59, 0.8); /* COPILOT: ADD - Dark glass background */
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             padding: 20px 30px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+            box-shadow: 0 4px 24px rgba(0, 0, 0, 0.3), 0 0 0 1px rgba(99, 102, 241, 0.1) inset; /* COPILOT: ADD - Enhanced shadow */
+            border-bottom: 1px solid rgba(99, 102, 241, 0.1); /* COPILOT: ADD */
             display: flex;
             justify-content: space-between;
             align-items: center;
@@ -1713,7 +1842,19 @@
         .dashboard-title {
             font-size: 24px;
             font-weight: 700;
-            color: #1f2937;
+            color: #f1f5f9; /* COPILOT: ADD - Light text for dark theme */
+            text-shadow: 0 0 20px rgba(129, 140, 248, 0.3); /* COPILOT: ADD - Subtle glow */
+        }
+
+        /* COPILOT: ADD - Modern Search Bar in Header */
+        .dashboard-header::after {
+            content: '';
+            position: absolute;
+            bottom: -1px;
+            left: 0;
+            right: 0;
+            height: 1px;
+            background: linear-gradient(90deg, transparent, rgba(99, 102, 241, 0.5), transparent);
         }
 
         .user-info {
@@ -1722,37 +1863,79 @@
             gap: 15px;
         }
 
+        /* COPILOT: ADD - Modern User Avatar with Gradient Border */
         .user-avatar {
             width: 40px;
             height: 40px;
             border-radius: 50%;
-            background: linear-gradient(135deg, #667eea, #764ba2);
+            background: linear-gradient(135deg, #6366f1, #a855f7);
             display: flex;
             align-items: center;
             justify-content: center;
             color: white;
             font-weight: 700;
             font-size: 16px;
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.5), 0 4px 12px rgba(0, 0, 0, 0.3);
+            position: relative;
+        }
+
+        .user-avatar::before {
+            content: '';
+            position: absolute;
+            inset: -2px;
+            border-radius: 50%;
+            padding: 2px;
+            background: linear-gradient(135deg, #818cf8, #c084fc);
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            opacity: 0.6;
         }
 
         .user-email {
             font-size: 14px;
-            color: #6b7280;
+            color: #cbd5e1; /* COPILOT: ADD - Light slate for dark theme */
             font-weight: 500;
         }
 
         .dashboard-content {
             padding: 30px;
             flex: 1;
+            background: transparent; /* COPILOT: ADD */
         }
 
         .content-section {
             display: none;
         }
 
+        /* COPILOT: ADD - Smooth fade + slide animation for section transitions */
         .content-section.active {
             display: block;
-            animation: fadeIn 0.3s ease;
+            animation: fadeInSlide 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+        }
+
+        @keyframes fadeInSlide {
+            from {
+                opacity: 0;
+                transform: translateY(20px);
+            }
+            to {
+                opacity: 1;
+                transform: translateY(0);
+            }
+        }
+
+        /* COPILOT: ADD - Respect reduced motion preference */
+        @media (prefers-reduced-motion: reduce) {
+            .content-section.active {
+                animation: fadeIn 0.3s ease;
+            }
+            
+            @keyframes fadeIn {
+                from { opacity: 0; }
+                to { opacity: 1; }
+            }
         }
 
         .section-header {
@@ -1762,24 +1945,55 @@
         .section-title {
             font-size: 28px;
             font-weight: 700;
-            color: #1f2937;
+            color: #f1f5f9; /* COPILOT: ADD - Light text */
             margin-bottom: 8px;
+            text-shadow: 0 0 30px rgba(129, 140, 248, 0.2); /* COPILOT: ADD - Subtle glow */
         }
 
         .section-subtitle {
             font-size: 15px;
-            color: #6b7280;
+            color: #94a3b8; /* COPILOT: ADD - Muted light text */
         }
 
+        /* COPILOT: ADD - Modern Glass Cards with Dark Theme */
         .card {
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(30, 41, 59, 0.6);
             backdrop-filter: blur(20px);
             -webkit-backdrop-filter: blur(20px);
             border-radius: 16px;
             padding: 30px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4), 
+                        0 0 0 1px rgba(99, 102, 241, 0.2) inset,
+                        0 0 40px rgba(99, 102, 241, 0.1);
+            border: 1px solid rgba(99, 102, 241, 0.1);
             margin-bottom: 20px;
             animation: fadeInUp 0.5s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* COPILOT: ADD - Subtle shine effect on cards */
+        .card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            left: -100%;
+            width: 50%;
+            height: 100%;
+            background: linear-gradient(90deg, transparent, rgba(255, 255, 255, 0.05), transparent);
+            transition: left 0.8s ease;
+        }
+
+        .card:hover::before {
+            left: 100%;
+        }
+
+        .card:hover {
+            box-shadow: 0 12px 48px rgba(0, 0, 0, 0.5), 
+                        0 0 0 1px rgba(99, 102, 241, 0.3) inset,
+                        0 0 60px rgba(99, 102, 241, 0.2);
+            transform: translateY(-2px);
+            transition: all 0.3s ease;
         }
 
         @keyframes fadeInUp {
@@ -1793,67 +2007,106 @@
             }
         }
 
+        /* COPILOT: ADD - Modern Upload Zone with Dashed Glowing Border */
         .upload-zone {
-            border: 3px dashed #d1d5db;
+            border: 3px dashed rgba(99, 102, 241, 0.3);
             border-radius: 16px;
             padding: 60px 40px;
             text-align: center;
             cursor: pointer;
             transition: all 0.4s cubic-bezier(0.4, 0, 0.2, 1);
-            background: rgba(249, 250, 251, 0.5);
+            background: rgba(15, 23, 42, 0.5);
             position: relative;
             overflow: hidden;
         }
 
+        /* COPILOT: ADD - Pulsing glow effect on upload zone */
         .upload-zone::before {
             content: '';
             position: absolute;
             top: 50%;
             left: 50%;
-            width: 0;
-            height: 0;
-            border-radius: 50%;
-            background: rgba(102, 126, 234, 0.1);
+            width: 300px;
+            height: 300px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.2) 0%, transparent 70%);
             transform: translate(-50%, -50%);
-            transition: width 0.6s ease, height 0.6s ease;
+            animation: uploadPulse 3s ease-in-out infinite;
+            pointer-events: none;
         }
 
-        .upload-zone:hover::before {
-            width: 400px;
-            height: 400px;
+        @keyframes uploadPulse {
+            0%, 100% {
+                transform: translate(-50%, -50%) scale(0.8);
+                opacity: 0.3;
+            }
+            50% {
+                transform: translate(-50%, -50%) scale(1.2);
+                opacity: 0.6;
+            }
+        }
+
+        .upload-zone::after {
+            content: '';
+            position: absolute;
+            inset: -3px;
+            border-radius: 16px;
+            background: linear-gradient(45deg, #6366f1, #a855f7, #6366f1);
+            background-size: 300% 300%;
+            -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+            -webkit-mask-composite: xor;
+            mask-composite: exclude;
+            padding: 3px;
+            opacity: 0;
+            transition: opacity 0.4s ease;
+        }
+
+        .upload-zone:hover::after {
+            opacity: 1;
+            animation: gradientBorder 3s ease infinite;
+        }
+
+        @keyframes gradientBorder {
+            0%, 100% { background-position: 0% 50%; }
+            50% { background-position: 100% 50%; }
         }
 
         .upload-zone:hover {
-            border-color: #667eea;
-            background: rgba(239, 246, 255, 0.5);
+            border-color: rgba(99, 102, 241, 0.6);
+            background: rgba(30, 41, 59, 0.7);
             transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(102, 126, 234, 0.15);
+            box-shadow: 0 12px 40px rgba(99, 102, 241, 0.3), 
+                        0 0 60px rgba(99, 102, 241, 0.2);
         }
 
         .upload-zone.dragging {
-            border-color: #667eea;
-            background: rgba(239, 246, 255, 0.8);
+            border-color: #6366f1;
+            background: rgba(99, 102, 241, 0.2);
             transform: scale(1.02);
-            box-shadow: 0 12px 32px rgba(102, 126, 234, 0.2);
+            box-shadow: 0 16px 48px rgba(99, 102, 241, 0.4), 
+                        0 0 80px rgba(168, 85, 247, 0.3);
         }
 
+        /* COPILOT: ADD - Centered SVG Upload Icon with Gradient */
         .upload-icon {
             font-size: 64px;
             margin-bottom: 20px;
-            opacity: 0.7;
+            opacity: 0.9;
             position: relative;
             z-index: 1;
             transition: transform 0.3s ease;
+            filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.5));
         }
 
         .upload-zone:hover .upload-icon {
-            transform: translateY(-8px);
+            transform: translateY(-8px) scale(1.05);
+            filter: drop-shadow(0 0 30px rgba(168, 85, 247, 0.7));
         }
 
         .upload-text {
             font-size: 18px;
             font-weight: 600;
-            color: #374151;
+            color: #f1f5f9; /* COPILOT: ADD - Light text */
             margin-bottom: 8px;
             position: relative;
             z-index: 1;
@@ -1861,11 +2114,12 @@
 
         .upload-hint {
             font-size: 14px;
-            color: #9ca3af;
+            color: #94a3b8; /* COPILOT: ADD - Muted light text */
             position: relative;
             z-index: 1;
         }
 
+        /* COPILOT: ADD - Modern File List with Dark Theme */
         .file-list {
             display: grid;
             gap: 15px;
@@ -1876,18 +2130,39 @@
             align-items: center;
             justify-content: space-between;
             padding: 16px 20px;
-            background: rgba(255, 255, 255, 0.95);
+            background: rgba(30, 41, 59, 0.6);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
-            border: 1px solid rgba(229, 231, 235, 0.5);
+            border: 1px solid rgba(99, 102, 241, 0.15);
             border-radius: 12px;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        /* COPILOT: ADD - Hover highlight with gradient */
+        .file-item::before {
+            content: '';
+            position: absolute;
+            left: 0;
+            top: 0;
+            bottom: 0;
+            width: 3px;
+            background: linear-gradient(180deg, #6366f1, #a855f7);
+            transform: scaleY(0);
+            transition: transform 0.3s ease;
+        }
+
+        .file-item:hover::before {
+            transform: scaleY(1);
         }
 
         .file-item:hover {
-            border-color: #667eea;
-            box-shadow: 0 4px 16px rgba(102, 126, 234, 0.15);
+            border-color: rgba(99, 102, 241, 0.4);
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 
+                        0 0 40px rgba(99, 102, 241, 0.2);
             transform: translateY(-2px);
+            background: rgba(30, 41, 59, 0.8);
         }
 
         .file-info {
@@ -1897,8 +2172,15 @@
             flex: 1;
         }
 
+        /* COPILOT: ADD - File icon styling */
         .file-icon {
             font-size: 32px;
+            filter: drop-shadow(0 0 10px rgba(99, 102, 241, 0.3));
+            transition: transform 0.3s ease;
+        }
+
+        .file-item:hover .file-icon {
+            transform: scale(1.1) rotate(5deg);
         }
 
         .file-details {
@@ -1907,14 +2189,73 @@
 
         .file-name {
             font-weight: 600;
-            color: #1f2937;
+            color: #f1f5f9; /* COPILOT: ADD - Light text */
             margin-bottom: 4px;
             word-break: break-word;
         }
 
         .file-meta {
             font-size: 13px;
-            color: #9ca3af;
+            color: #94a3b8; /* COPILOT: ADD - Muted light text */
+        }
+
+        /* COPILOT: ADD - Enhanced AI Summary Styles for Dark Theme */
+        .ai-badge {
+            display: inline-block;
+            margin-left: 8px;
+            font-size: 14px;
+            animation: aiPulse 2s ease-in-out infinite;
+            filter: drop-shadow(0 0 8px rgba(99, 102, 241, 0.6));
+        }
+
+        @keyframes aiPulse {
+            0%, 100% { 
+                opacity: 1;
+                transform: scale(1);
+            }
+            50% { 
+                opacity: 0.7;
+                transform: scale(1.1);
+            }
+        }
+
+        .ai-summary-box {
+            margin-top: 12px;
+            padding: 12px;
+            background: linear-gradient(135deg, rgba(99, 102, 241, 0.15) 0%, rgba(168, 85, 247, 0.15) 100%);
+            border: 1px solid rgba(99, 102, 241, 0.3);
+            border-radius: 8px;
+            backdrop-filter: blur(10px);
+            -webkit-backdrop-filter: blur(10px);
+            box-shadow: 0 0 20px rgba(99, 102, 241, 0.2);
+        }
+
+        .ai-summary-header {
+            display: flex;
+            align-items: center;
+            gap: 6px;
+            margin-bottom: 8px;
+            font-size: 12px;
+            font-weight: 600;
+            color: #c4b5fd;
+            text-transform: uppercase;
+            letter-spacing: 0.5px;
+        }
+
+        .ai-icon {
+            font-size: 14px;
+            animation: aiPulse 2s ease-in-out infinite;
+        }
+
+        .ai-label {
+            opacity: 0.9;
+        }
+
+        .ai-summary-text {
+            font-size: 13px;
+            line-height: 1.6;
+            color: #e2e8f0;
+            font-style: italic;
         }
 
         .file-actions {
@@ -1922,26 +2263,43 @@
             gap: 8px;
         }
 
+        /* COPILOT: ADD - Modern Action Buttons with Glow */
         .btn-icon {
             width: 36px;
             height: 36px;
             border-radius: 8px;
             border: none;
-            background: rgba(243, 244, 246, 0.8);
-            color: #6b7280;
+            background: rgba(51, 65, 85, 0.8);
+            color: #cbd5e1;
             cursor: pointer;
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
             display: flex;
             align-items: center;
             justify-content: center;
             font-size: 16px;
+            position: relative;
+            overflow: hidden;
+        }
+
+        .btn-icon::before {
+            content: '';
+            position: absolute;
+            inset: 0;
+            background: linear-gradient(135deg, transparent, rgba(255, 255, 255, 0.1), transparent);
+            transform: translateX(-100%);
+            transition: transform 0.5s ease;
+        }
+
+        .btn-icon:hover::before {
+            transform: translateX(100%);
         }
 
         .btn-icon:hover {
-            background: #667eea;
+            background: linear-gradient(135deg, #6366f1, #a855f7);
             color: white;
             transform: translateY(-2px) scale(1.05);
-            box-shadow: 0 4px 12px rgba(102, 126, 234, 0.25);
+            box-shadow: 0 8px 20px rgba(99, 102, 241, 0.4),
+                        0 0 30px rgba(99, 102, 241, 0.3);
         }
 
         .btn-icon:active {
@@ -1949,13 +2307,15 @@
         }
 
         .btn-icon.danger:hover {
-            background: #ef4444;
-            color: white;
+            background: linear-gradient(135deg, #ef4444, #dc2626);
+            box-shadow: 0 8px 20px rgba(239, 68, 68, 0.4),
+                        0 0 30px rgba(239, 68, 68, 0.3);
         }
 
         .btn-icon.share:hover {
-            background: #3b82f6;
-            color: white;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            box-shadow: 0 8px 20px rgba(59, 130, 246, 0.4),
+                        0 0 30px rgba(59, 130, 246, 0.3);
         }
 
         .log-item {
@@ -2018,24 +2378,42 @@
             margin-bottom: 30px;
         }
 
+        /* COPILOT: ADD - Modern Stat Cards with Gradient Borders */
+        /* COPILOT: UPDATED - Enhanced visibility for stat cards */
         .stat-card {
             background: rgba(255, 255, 255, 0.95);
             backdrop-filter: blur(10px);
             -webkit-backdrop-filter: blur(10px);
             padding: 24px;
             border-radius: 16px;
-            box-shadow: 0 4px 16px rgba(0, 0, 0, 0.08), 0 0 0 1px rgba(255, 255, 255, 0.3) inset;
-            border-left: 4px solid #e5e7eb;
+            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.3), 
+                        0 0 0 1px rgba(99, 102, 241, 0.2) inset;
+            border-left: 4px solid rgba(99, 102, 241, 0.5);
             transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+            position: relative;
+            overflow: hidden;
+        }
+
+        .stat-card::before {
+            content: '';
+            position: absolute;
+            top: 0;
+            right: 0;
+            width: 100px;
+            height: 100px;
+            background: radial-gradient(circle, rgba(99, 102, 241, 0.1) 0%, transparent 70%);
+            border-radius: 50%;
+            transform: translate(30%, -30%);
         }
 
         .stat-card:hover {
             transform: translateY(-4px);
-            box-shadow: 0 8px 24px rgba(0, 0, 0, 0.12);
+            box-shadow: 0 12px 32px rgba(0, 0, 0, 0.4),
+                        0 0 40px rgba(99, 102, 241, 0.3);
         }
 
         .stat-card.primary {
-            border-left-color: #667eea;
+            border-left-color: #6366f1;
         }
 
         .stat-card.success {
@@ -2052,32 +2430,73 @@
 
         .stat-label {
             font-size: 14px;
-            color: #6b7280;
+            color: #64748b;
             margin-bottom: 8px;
+            font-weight: 500;
         }
 
         .stat-value {
             font-size: 32px;
             font-weight: 700;
-            color: #1f2937;
+            color: #1e293b;
+            text-shadow: none;
         }
 
         .empty-state {
             text-align: center;
             padding: 80px 20px;
-            color: #9ca3af;
+            color: #64748b; /* COPILOT: ADD - Muted text for dark theme */
         }
 
         .empty-icon {
             font-size: 80px;
             margin-bottom: 20px;
-            opacity: 0.5;
+            opacity: 0.4; /* COPILOT: ADD - Adjusted for dark theme */
+            filter: drop-shadow(0 0 20px rgba(99, 102, 241, 0.2)); /* COPILOT: ADD */
         }
 
         .empty-text {
             font-size: 18px;
             font-weight: 500;
-            color: #6b7280;
+            color: #94a3b8; /* COPILOT: ADD - Light muted text */
+        }
+
+        /* COPILOT: ADD - Circular Progress Ring for Storage Usage */
+        .circular-progress {
+            width: 120px;
+            height: 120px;
+            border-radius: 50%;
+            background: conic-gradient(#6366f1 0deg, #a855f7 calc(var(--progress) * 3.6deg), rgba(51, 65, 85, 0.3) calc(var(--progress) * 3.6deg));
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            position: relative;
+            margin: 0 auto 20px;
+            box-shadow: 0 0 40px rgba(99, 102, 241, 0.3);
+        }
+
+        .circular-progress::before {
+            content: '';
+            position: absolute;
+            inset: 12px;
+            background: rgba(15, 23, 42, 0.9);
+            border-radius: 50%;
+        }
+
+        .circular-progress-value {
+            position: relative;
+            z-index: 1;
+            font-size: 24px;
+            font-weight: 700;
+            color: #f1f5f9;
+            text-shadow: 0 0 20px rgba(99, 102, 241, 0.5);
+        }
+
+        /* COPILOT: ADD - Smooth Scroll Behavior */
+        @media (prefers-reduced-motion: no-preference) {
+            * {
+                scroll-behavior: smooth;
+            }
         }
 
         /* Log Tabs Styles */
@@ -2388,6 +2807,18 @@
         .sidebar-overlay.show {
             display: block;
             opacity: 1;
+        }
+
+        /* COPILOT: ADD - Global button text visibility fixes */
+        .btn-clear-filters {
+            background: #ffffff !important;
+            color: #1e293b !important;
+            border: 2px solid rgba(99, 102, 241, 0.3) !important;
+        }
+
+        .btn-clear-filters:hover {
+            background: #f8fafc !important;
+            border-color: rgba(99, 102, 241, 0.5) !important;
         }
     </style>
 </head>
@@ -2981,9 +3412,9 @@
                         <div id="filterResultsInfo" class="filter-results-info"></div>
                     </div>
                     
-                    <div id="bulkActionsToolbar" style="display: none; margin-bottom: 20px; padding: 15px 20px; background: rgba(102, 126, 234, 0.1); border-radius: 10px; display: flex; align-items: center; justify-content: space-between;">
+                    <div id="bulkActionsToolbar" style="display: none; margin-bottom: 20px; padding: 15px 20px; background: rgba(255, 255, 255, 0.95); border-radius: 10px; display: flex; align-items: center; justify-content: space-between; box-shadow: 0 4px 12px rgba(0, 0, 0, 0.15); border: 1px solid rgba(99, 102, 241, 0.2);">
                         <div style="display: flex; align-items: center; gap: 15px;">
-                            <span style="font-weight: 600; color: #667eea;" id="selectedCount">0 files selected</span>
+                            <span style="font-weight: 600; color: #6366f1;" id="selectedCount">0 files selected</span>
                             <button class="btn btn-secondary" onclick="selectAllFiles()" style="padding: 8px 16px; font-size: 14px; margin: 0;">Select All</button>
                             <button class="btn btn-secondary" onclick="clearSelection()" style="padding: 8px 16px; font-size: 14px; margin: 0;">Clear</button>
                         </div>
@@ -3268,7 +3699,7 @@
     </div>
 
     <script>
-        const API_URL = 'https://cloud-storage-app-production.up.railway.app/api';
+        const API_URL = 'http://127.0.0.1:5000/api';
 
         // Animation Helper Functions
         function animateOnLoad() {
@@ -3799,6 +4230,7 @@
             e.preventDefault();
 
             const email = document.getElementById('resetEmail').value;
+            const otp = document.getElementById('resetOtpCode').value; // Get OTP from step 2
             const newPassword = document.getElementById('newPassword').value;
             const confirmPassword = document.getElementById('confirmPassword').value;
 
@@ -3836,7 +4268,7 @@
                 const res = await fetch(`${API_URL}/reset-password`, {
                     method: 'POST',
                     headers: { 'Content-Type': 'application/json' },
-                    body: JSON.stringify({ email, new_password: newPassword })
+                    body: JSON.stringify({ email, otp, new_password: newPassword })
                 });
 
                 const data = await res.json();
@@ -3883,6 +4315,7 @@
         function showDashboard(email) {
             document.getElementById('authContainer').style.display = 'none';
             document.getElementById('dashboard').classList.add('active');
+            document.body.classList.add('dashboard-active'); // COPILOT: ADD - Apply dark theme
             document.getElementById('dashboardEmail').textContent = email;
             
             // Set user avatar initial
@@ -3897,11 +4330,27 @@
         }
 
         // Handle Logout
-        function handleLogout() {
+        async function handleLogout() {
             if (confirm('Are you sure you want to logout?')) {
+                // Call backend logout endpoint to record access log
+                try {
+                    const token = localStorage.getItem('token');
+                    if (token) {
+                        await fetch(`${API_URL}/logout`, {
+                            method: 'POST',
+                            headers: {
+                                'Authorization': `Bearer ${token}`
+                            }
+                        });
+                    }
+                } catch (error) {
+                    console.log('Logout logging failed:', error);
+                }
+                
                 localStorage.clear();
                 document.getElementById('authContainer').style.display = 'block';
                 document.getElementById('dashboard').classList.remove('active');
+                document.body.classList.remove('dashboard-active'); // COPILOT: ADD - Remove dark theme
                 
                 // Clear all forms
                 document.getElementById('loginEmail').value = '';
@@ -4553,14 +5002,29 @@
             // Render files
             filteredFiles.forEach(file => {
                 const sizeText = file.size ? formatFileSize(file.size) : '';
+                const aiSummary = file.ai_summary || null;
+                const hasSummary = aiSummary && aiSummary.length > 0 && !aiSummary.includes('Summarization failed');
+                
                 html += `
                     <div class="file-item" style="opacity: 1;" data-filename="${file.filename}">
                         <div class="file-info">
                             <input type="checkbox" class="file-checkbox" data-filename="${file.filename}" onchange="updateBulkActions()">
                             <div class="file-icon">${getFileIcon(file.original_name)}</div>
                             <div class="file-details">
-                                <div class="file-name">${file.original_name}</div>
+                                <div class="file-name">
+                                    ${file.original_name}
+                                    ${hasSummary ? '<span class="ai-badge" title="AI Summary Available">🤖</span>' : ''}
+                                </div>
                                 <div class="file-meta">${sizeText} • Uploaded ${new Date(file.uploaded_at).toLocaleDateString()}</div>
+                                ${hasSummary ? `
+                                <div class="ai-summary-box">
+                                    <div class="ai-summary-header">
+                                        <span class="ai-icon">🤖</span>
+                                        <span class="ai-label">AI Summary:</span>
+                                    </div>
+                                    <div class="ai-summary-text">${aiSummary}</div>
+                                </div>
+                                ` : ''}
                             </div>
                         </div>
                         <div class="file-actions">
